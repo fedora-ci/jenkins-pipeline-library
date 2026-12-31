@@ -59,7 +59,7 @@ def call(Map params = [:]) {
 
         def msg
 
-        if (!messageType in ['queued', 'running', 'complete', 'error']) {
+        if (!(messageType in ['queued', 'running', 'complete', 'error'])) {
             error("Unknown message type: ${messageType}")
         }
 
@@ -90,7 +90,7 @@ def call(Map params = [:]) {
             }
             topics = new groovy.json.JsonSlurperClassic().parseText(env._PIPELINE_LIBRARY_TOPICS_MAPPING)
 
-            if (!artifactType in topics) {
+            if (!(artifactType in topics)) {
                 error("Unable to determine the topic for the ${artifactType} artifact type. The mapping is missing.")
             }
             topic = topics[artifactType]['test'][messageType]

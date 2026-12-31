@@ -29,7 +29,7 @@ def call(Map params = [:]) {
     def artifactType = targetArtifactId.split(':')[0]
     def taskId = targetArtifactId.split(':')[1]
 
-    if (!artifactType in ['koji-build', 'brew-build']) {
+    if (!(artifactType in ['koji-build', 'brew-build'])) {
         error("Unsupported artifact type: ${artifactType}; only koji-build/brew-build is supported by getGatingRequirements() step")
     }
 
